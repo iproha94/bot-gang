@@ -1,0 +1,25 @@
+[global]
+# ID канала для отправки уведомлений (например: -1001234567890)
+log_channel_id = "your_channel_id_here"
+# Дефолтный текст ответа на команду /start
+start_message = "Добро пожаловать! Это бот для услуг МОС. Выберите интересующую вас услугу."
+# Дефолтный текст инлайн кнопки
+button_text = "Перейти на сайт"
+# Дефолтный URL адрес кнопки (к нему будет добавлено имя бота)
+button_url = "https://example.com/service?bot="
+
+[[bots]]
+# Токен бота от @BotFather
+token = "your_bot_token_here"
+# Текст ответа на команду /start (опционально, если не указан - используется из global)
+# start_message = "Добро пожаловать! Это бот для услуг МОС. Выберите интересующую вас услугу."
+# Текст инлайн кнопки (опционально)
+# button_text = "Перейти на сайт"
+# URL адрес кнопки (опционально)
+# button_url = "https://example.com/service?bot="
+
+[[bots]]
+token = "your_bot_token_here_2"
+start_message = "Добро пожаловать во второй бот!"
+button_text = "Открыть сервис"
+button_url = "https://example.com/service?bot="
