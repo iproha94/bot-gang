@@ -5,7 +5,7 @@ import tomli
 from loguru import logger
 from aiogram import Bot, Dispatcher
 
-from .config import BotConfig, BOT_CONFIG, _dp_proxy
+from .config import BotConfig, set_bot_config, _dp_proxy
 # Import handlers to activate decorators
 from . import handlers
 
@@ -44,14 +44,14 @@ async def run_bot(bot_config: dict, global_config: dict):
     # Set dispatcher in proxy before handlers are registered
     _dp_proxy.set_dispatcher(dp)
     
-    # Set global config for handlers
-    global BOT_CONFIG
-    BOT_CONFIG = BotConfig(
+    # Set config in context for this bot instance
+    config = BotConfig(
         bot=bot,
         dp=dp,
         bot_config=bot_config,
         global_config=global_config
     )
+    set_bot_config(config)
     
     logger.info(f"Starting bot with token: {bot_config['token'][:10]}...")
     
@@ -64,7 +64,7 @@ async def run_bot(bot_config: dict, global_config: dict):
         raise
     finally:
         await bot.session.close()
-        BOT_CONFIG = None
+        set_bot_config(None)
         _dp_proxy.set_dispatcher(None)
 
 
